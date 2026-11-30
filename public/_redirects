@@ -3,3 +3,10 @@
 /lava/ /services/web3-node-infrastructure/ 301
 /cardano /services/web3-node-infrastructure/ 301
 /cardano/ /services/web3-node-infrastructure/ 301
+/ru / 301
+/ru/ / 301
+/ru/services/cloud-infrastructure/ /services/cloud-infrastructure/ 301
+/ru/services/kubernetes-devops/ /services/kubernetes-devops/ 301
+/ru/services/web3-node-infrastructure/ /services/web3-node-infrastructure/ 301
+/ru/services/compliance-ready-infrastructure/ /services/compliance-ready-infrastructure/ 301
+/ru/services/ai-infrastructure/ /services/ai-infrastructure/ 301

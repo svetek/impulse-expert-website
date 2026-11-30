@@ -4,11 +4,7 @@ import socialImageSource from '../../../assets/images/hero-datacenter.png';
 import ThemeHead from '../../../domains/theme/ui/ThemeHead.astro';
 import { siteConfig } from '../../../domains/site/config/site.config';
 import type { SiteContent } from '../../../domains/site/interfaces/site-content.interface';
-import type { Locale } from '../../../domains/localization/types/locale.type';
-import {
-    defaultLocale,
-    localeConfig,
-} from '../../../domains/localization/config/locale.config';
+import { localeConfig } from '../../../domains/localization/config/locale.config';
 
 interface Props {
     locale: SiteContent['locale'];
@@ -18,7 +14,6 @@ interface Props {
     pageDescription: string;
     robots: string;
     canonicalPath?: string | null;
-    alternatePaths?: Partial<Record<Locale, string>>;
     structuredData?: Array<Record<string, unknown>>;
 }
 
@@ -29,7 +24,6 @@ const {
     pageTitle,
     pageDescription,
     robots,
-    alternatePaths,
     structuredData = [],
 } = Astro.props;
 const site = Astro.site ?? new URL(siteConfig.fallbackUrl);
@@ -39,15 +33,6 @@ const canonicalPath =
         ? currentLocale.path
         : Astro.props.canonicalPath;
 const canonical = canonicalPath ? new URL(canonicalPath, site) : null;
-const alternateLocales = Object.entries(localeConfig).map(
-    ([alternateLocale, config]) => [
-        alternateLocale,
-        {
-            ...config,
-            path: alternatePaths?.[alternateLocale as Locale] ?? config.path,
-        },
-    ],
-) as Array<[Locale, (typeof localeConfig)[Locale]]>;
 const socialImage = await getImage({
     src: socialImageSource,
     width: 1200,
@@ -71,7 +56,7 @@ const organizationSchema = {
         contactType: 'sales',
         email: siteConfig.email,
         telephone: siteConfig.contact.phone.display,
-        availableLanguage: ['English', 'Russian'],
+        availableLanguage: ['English'],
     },
     address: {
         '@type': 'PostalAddress',
@@ -90,7 +75,7 @@ const websiteSchema = {
     publisher: {
         '@id': organizationSchema['@id'],
     },
-    inLanguage: Object.keys(localeConfig),
+    inLanguage: locale,
 };
 const schemaGraph = {
     '@context': 'https://schema.org',
@@ -104,37 +89,11 @@ const schemaGraph = {
 <meta name="description" content={pageDescription} />
 <meta name="robots" content={robots} />
 {canonical && <link rel="canonical" href={canonical} />}
-{canonical &&
-    alternateLocales.map(([locale, config]) => (
-        <link
-            rel="alternate"
-            hreflang={locale}
-            href={new URL(config.path, site)}
-        />
-    ))}
-{canonical && (
-    <link
-        rel="alternate"
-        hreflang="x-default"
-        href={
-            new URL(
-                alternatePaths?.[defaultLocale] ??
-                    localeConfig[defaultLocale].path,
-                site,
-            )
-        }
-    />
-)}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content={siteName} />
 <meta property="og:locale" content={currentLocale.openGraphLocale} />
-{alternateLocales
-    .filter(([alternateLocale]) => alternateLocale !== locale)
-    .map(([, config]) => (
-        <meta property="og:locale:alternate" content={config.openGraphLocale} />
-    ))}
 <meta property="og:title" content={pageTitle} />
 <meta property="og:description" content={pageDescription} />
 {canonical && <meta property="og:url" content={canonical} />}

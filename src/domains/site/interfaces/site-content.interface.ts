@@ -11,8 +11,6 @@ export interface SiteContent {
         socialImageAlt: string;
     };
     header: {
-        switchLocale: string;
-        alternateLanguageName: string;
         navLabel: string;
         openMenu: string;
         closeMenu: string;
@@ -20,7 +18,6 @@ export interface SiteContent {
         contactPrompt: string;
         nav: Array<[label: string, href: string]>;
         talk: string;
-        switchLanguageLabel: string;
         themeSwitcherLabel: string;
         themeNames: Record<ThemeId, string>;
     };

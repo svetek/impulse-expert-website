@@ -13,20 +13,11 @@ interface Props {
     siteName: string;
     content: SiteContent['header'];
     navigationBase?: string;
-    alternateHref?: string;
 }
 
-const {
-    locale,
-    siteName,
-    content,
-    navigationBase = '',
-    alternateHref,
-} = Astro.props;
+const { locale, siteName, content, navigationBase = '' } = Astro.props;
 const currentLocale = localeConfig[locale];
 const root = currentLocale.path;
-const alternateLocale = currentLocale.alternateLocale;
-const alternatePath = alternateHref ?? localeConfig[alternateLocale].path;
 const getNavigationHref = (href: string) => `${navigationBase}${href}`;
 ---
 
@@ -46,15 +37,6 @@ const getNavigationHref = (href: string) => `${navigationBase}${href}`;
             label={content.themeSwitcherLabel}
             themeNames={content.themeNames}
         />
-        <a
-            class:list={[styles['locale-switch']]}
-            href={alternatePath}
-            lang={alternateLocale}
-            hreflang={alternateLocale}
-            aria-label={content.switchLanguageLabel}
-        >
-            {content.switchLocale}
-        </a>
         <ActionLink
             class={styles['header-cta']}
             size="small"
@@ -87,9 +69,6 @@ const getNavigationHref = (href: string) => `${navigationBase}${href}`;
         {content.nav.map(([label, href]) => (
             <a href={getNavigationHref(href)}>{label}</a>
         ))}
-        <a href={alternatePath} lang={alternateLocale}>
-            {content.alternateLanguageName}
-        </a>
     </nav>
 </header>
 

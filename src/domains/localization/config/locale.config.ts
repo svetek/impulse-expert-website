@@ -8,12 +8,6 @@ export const defaultLocale: Locale = 'en';
 export const localeConfig = {
     en: {
         path: '/',
-        alternateLocale: 'ru',
         openGraphLocale: 'en_US',
-    },
-    ru: {
-        path: '/ru/',
-        alternateLocale: 'en',
-        openGraphLocale: 'ru_RU',
     },
 } satisfies Record<Locale, LocaleConfig>;

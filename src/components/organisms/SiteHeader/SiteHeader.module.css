@@ -28,7 +28,6 @@
 
 .desktop-nav,
 .mobile-nav,
-.locale-switch,
 .header-cta,
 .menu-button {
     font-family: var(--font-heading);
@@ -50,21 +49,6 @@
 
 .desktop-nav a:hover {
     color: var(--color-text);
-}
-
-.locale-switch {
-    flex: none;
-    padding: 7px 9px;
-    border: 1px solid var(--color-control-border);
-    border-radius: 4px;
-    color: var(--color-cyan);
-    font-size: 0.7rem;
-    font-weight: 800;
-    letter-spacing: 0.08em;
-}
-
-.locale-switch:hover {
-    border-color: var(--color-cyan);
 }
 
 .menu-button {
@@ -98,7 +82,7 @@
         display: none;
     }
 
-    .locale-switch {
+    .nav-wrap > :global(button[data-theme-switcher]) {
         margin-left: auto;
     }
 

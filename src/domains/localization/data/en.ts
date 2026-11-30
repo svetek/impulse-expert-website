@@ -11,8 +11,6 @@ export const en = {
         socialImageAlt: 'Glowing cloud infrastructure network',
     },
     header: {
-        switchLocale: 'RU',
-        alternateLanguageName: 'Русский',
         navLabel: 'Main navigation',
         openMenu: 'Open menu',
         closeMenu: 'Close menu',
@@ -26,7 +24,6 @@ export const en = {
             ['About', '#about'],
         ],
         talk: 'Talk to an Expert',
-        switchLanguageLabel: 'Русская версия',
         themeSwitcherLabel: 'Switch theme',
         themeNames: {
             dark: 'Dark',

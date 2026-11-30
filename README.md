@@ -1,6 +1,6 @@
 # Impulse Expert website
 
-Multilingual Astro website for Impulse Expert. Astro generates a static English site at `/` and a Russian version at `/ru/`; Cloudflare Workers serves the generated `dist/` directory.
+English-language Astro website for Impulse Expert. Astro generates a static site at `/`; Cloudflare Workers serves the generated `dist/` directory.
 
 ## Local development
 
@@ -24,7 +24,7 @@ src/
 │   ├── pages/      # Templates filled with localized content
 │   └── seo/        # Non-visual metadata and structured data
 ├── domains/
-│   ├── localization/ # Locale configuration and independent EN/RU content
+│   ├── localization/ # English locale configuration and content
 │   ├── site/         # Site-wide content contracts and technical config
 │   └── theme/        # Theme definitions, runtime service and head bootstrap
 ├── features/
@@ -42,7 +42,7 @@ The UI follows Atomic Design at two scopes: reusable UI lives in `components/`, 
 
 Component classification and dependency rules are documented in [`docs/atomic-design.md`](docs/atomic-design.md).
 
-Each locale is defined independently in `src/domains/localization/data/en.ts` and `ru.ts`. Both objects must satisfy the same TypeScript content contract, so missing translations fail during type checking.
+English content is defined in `src/domains/localization/data/en.ts` and checked against the TypeScript content contract.
 
 ## Themes
 
@@ -51,7 +51,7 @@ Each locale is defined independently in `src/domains/localization/data/en.ts` an
 To add another theme:
 
 1. Add its definition to `themeConfig`. TypeScript requires the complete token contract.
-2. Add its localized name to `header.themeNames` in `en.ts` and `ru.ts`.
+2. Add its name to `header.themeNames` in `en.ts`.
 3. Choose `appearance: 'light'` or `appearance: 'dark'` so images and technical illustrations use the appropriate visual variant.
 
 The switcher order and `ThemeId` union update automatically. Components must use semantic tokens or `data-theme-appearance`; they must not check a concrete theme identifier.
@@ -64,7 +64,7 @@ npm run build
 npm run preview
 ```
 
-`SITE_URL` defaults to `https://impulse.expert` and is used for canonical links, alternate-language links, the sitemap, and social metadata.
+`SITE_URL` defaults to `https://impulse.expert` and is used for canonical links, the sitemap, and social metadata.
 
 ## Cloudflare deployment
 
@@ -97,10 +97,9 @@ Cloudflare also reads `public/_redirects`. Keep permanent redirects from URLs on
 - `/robots.txt`
 - `/sitemap.xml`
 - `/llms.txt` (experimental machine-readable service index)
-- `/` with `hreflang="en"`
-- `/ru/` with `hreflang="ru"`
-- `/services/:service/` and `/ru/services/:service/`
+- `/`
+- `/services/:service/`
 
-Service pages emit canonical and reciprocal language links plus `WebPage`, `Service`, and `BreadcrumbList` JSON-LD. Global metadata includes `Organization` and `WebSite` entities. Register the production sitemap in Google Search Console, Bing Webmaster Tools, and Yandex Webmaster after deployment. Also verify that Cloudflare bot protection returns HTTP `200` to `OAI-SearchBot`; `robots.txt` explicitly permits it.
+Service pages emit canonical links plus `WebPage`, `Service`, and `BreadcrumbList` JSON-LD. Global metadata includes `Organization` and `WebSite` entities. Former Russian page URLs redirect to their English equivalents. Register the production sitemap in Google Search Console, Bing Webmaster Tools, and Yandex Webmaster after deployment. Also verify that Cloudflare bot protection returns HTTP `200` to `OAI-SearchBot`; `robots.txt` explicitly permits it.
 
 After analytics consent, contact and CTA links emit `generate_lead`, `contact_click`, and `cta_click` events. Mark `generate_lead` as a key event in GA4 when phone and email clicks should count as lead intent.

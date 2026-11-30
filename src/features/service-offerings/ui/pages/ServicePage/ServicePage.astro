@@ -2,7 +2,6 @@
 import type { SiteContent } from '../../../../../domains/site/interfaces/site-content.interface';
 import { siteConfig } from '../../../../../domains/site/config/site.config';
 import { localeConfig } from '../../../../../domains/localization/config/locale.config';
-import { supportedLocales } from '../../../../../domains/localization/types/locale.type';
 import BaseLayout from '../../../../../layouts/BaseLayout.astro';
 import ActionLink from '../../../../../components/atoms/Action/ActionLink.astro';
 import Eyebrow from '../../../../../components/atoms/Eyebrow/Eyebrow.astro';
@@ -31,13 +30,6 @@ if (!service) {
 const locale = content.locale;
 const root = localeConfig[locale].path;
 const currentPath = getServicePath(locale, serviceId);
-const alternatePaths = Object.fromEntries(
-    supportedLocales.map((supportedLocale) => [
-        supportedLocale,
-        getServicePath(supportedLocale, serviceId),
-    ]),
-);
-const alternateLocale = localeConfig[locale].alternateLocale;
 const site = Astro.site ?? new URL(siteConfig.fallbackUrl);
 const pageUrl = new URL(currentPath, site).href;
 const organizationId = new URL('/#organization', site).href;
@@ -100,7 +92,6 @@ const structuredData = [
     {pageTitle}
     pageDescription={service.seoDescription}
     canonicalPath={currentPath}
-    alternatePaths={alternatePaths}
     {structuredData}
 >
     <a class:list={[styles['skip-link']]} href="#main">
@@ -111,7 +102,6 @@ const structuredData = [
         siteName={content.siteName}
         content={content.header}
         navigationBase={root}
-        alternateHref={getServicePath(alternateLocale, serviceId)}
     />
     <main id="main">
         <article>
